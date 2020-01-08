@@ -17,7 +17,7 @@
     * The `checked-c-convert` executable now lives in your `BUILD_DIR/bin/` directory
 
 # Running `checked-c-convert`
-1. [This][tool setup] directory has the instructions on how to use `checked-c-convert`
+1. [This](https://github.com/microsoft/checkedc-clang/tree/master/clang/tools/checked-c-convert) directory has the instructions on how to use `checked-c-convert`
 2. Things they don't tell you or have changed
     * For single file you just need to run `$ path/to/checked-c-convert path/to/<file_name>.c`
       * The checkedc code will be sent to `std_out`, you can redirect it of course. The convention is `<file_name>.checked.c`
