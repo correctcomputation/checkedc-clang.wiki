@@ -31,7 +31,7 @@
 
       * To generate the `compile_commands.json` database run `$ bear make`
       * You need to generate a file with the full path names of all the `.c` and `.h` files that will be converted
-        * I run this command: `$ find ``pwd`` -regex '.*/.*\.\(c\|h\)$' > file_list.txt`
+        * I run this command: `$ find `pwd` -regex '.*/.*\.\(c\|h\)$' > file_list.txt`
 
       * Run the `update-includes.py` first!
         * `$ python path/to/llvm/tools/clang/tools/checked-c-convert/utils/update-includes.py --includeDir path/to/llvm/projects/checkedc-wrapper/checkedc/include/ file_list.txt`
