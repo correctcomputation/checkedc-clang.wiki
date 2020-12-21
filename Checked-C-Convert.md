@@ -11,15 +11,15 @@
 
 5. Clone the 3rd repo and following the rest of the steps as usual
 
-# Building `checked-c-convert`
+# Building `3c`
 1. From your build directory run (they tell you to name it `llvm.obj`):
-    * `$ make checked-c-convert`
-    * The `checked-c-convert` executable now lives in your `BUILD_DIR/bin/` directory
+    * `$ make 3c`
+    * The `3c` executable now lives in your `BUILD_DIR/bin/` directory
 
-# Running `checked-c-convert`
-1. [This](https://github.com/microsoft/checkedc-clang/tree/master/clang/tools/checked-c-convert) directory has the instructions on how to use `checked-c-convert`
+# Running `3c`
+1. [This](https://github.com/microsoft/checkedc-clang/tree/master/clang/tools/3c) directory has the instructions on how to use `3c`
 2. Things they don't tell you or have changed
-    * For single file you just need to run `$ path/to/checked-c-convert path/to/<file_name>.c`
+    * For single file you just need to run `$ path/to/3c/path/to/<file_name>.c`
       * The checkedc code will be sent to `std_out`, you can redirect it of course. The convention is `<file_name>.checked.c`
 
     * For a multi-file project
@@ -31,13 +31,13 @@
 
       * To generate the `compile_commands.json` database run `$ bear make`
       * You need to generate a file with the full path names of all the `.c` and `.h` files that will be converted
-        * I run this command: `$ find `pwd` -regex '.*/.*\.\(c\|h\)$' > file_list.txt`
+        * I run this command: ``$ find `pwd` -regex '.*/.*\.\(c\|h\)$' > file_list.txt``
 
       * Run the `update-includes.py` first!
-        * `$ python path/to/llvm/tools/clang/tools/checked-c-convert/utils/update-includes.py --includeDir path/to/llvm/projects/checkedc-wrapper/checkedc/include/ file_list.txt`
+        * `$ python path/to/llvm/tools/clang/tools/3c/utils/update-includes.py --includeDir path/to/llvm/projects/checkedc-wrapper/checkedc/include/ file_list.txt`
 
       * Run `convert-commands.py`
-        * `$ nohup python path/to/llvm/tools/clang/tools/checked-c-convert/utils/convert-commands.py -cc compile_commands.json -p path/to/BUILD_DIR/bin/checked-c-convert > output.txt 2>&1 &`
+        * `$ nohup python path/to/llvm/tools/clang/tools/3c/utils/convert-commands.py -cc compile_commands.json -p path/to/BUILD_DIR/bin/3c > output.txt 2>&1 &`
         * I use `nohup` because this step usually takes a long time depending on the project size.
         * This step will produce three files `output.txt`, `convert_individual.sh`, and `convert_all.sh`
         * Running `convert_all.sh` will run the whole conversion again. And running `convert_individual.sh` can be used for individual files.
